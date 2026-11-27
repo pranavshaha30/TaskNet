@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      TaskNet
+    </title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <div class="brand">
+          ✦ Task
+          <span>
+            Net
+          </span>
+        </div>
+        <div id="date">
+        </div>
+      </header>
+      <section class="hero">
+        <h2>
+          Stay focused. Get things done.
+        </h2>
+        <p>
+          Organize your assignments and deadlines in one place.
+        </p>
+      </section>
+      <section class="stats">
+        <div>
+          <small>
+            Total tasks
+          </small>
+          <strong id="total">
+            0
+          </strong>
+        </div>
+        <div>
+          <small>
+            Pending
+          </small>
+          <strong id="pending">
+            0
+          </strong>
+        </div>
+        <div>
+          <small>
+            Completed
+          </small>
+          <strong id="done">
+            0
+          </strong>
+        </div>
+        <div>
+          <small>
+            Overdue
+          </small>
+          <strong id="overdue">
+            0
+          </strong>
+        </div>
+      </section>
+      <section class="layout">
+        <div class="panel">
+          <h3>
+            My Assignments
+          </h3>
+          <div class="tools">
+            <input id="search" placeholder="Search..." oninput="render()">
+            <select id="filter" onchange="render()">
+              <option>
+                All
+              </option>
+              <option>
+                Pending
+              </option>
+              <option>
+                Completed
+              </option>
+              <option>
+                Overdue
+              </option>
+            </select>
+          </div>
+          <div id="list">
+          </div>
+        </div>
+        <div class="panel">
+          <h3 id="heading">
+            Add assignment
+          </h3>
+          <form id="form">
+            <input type="hidden" id="id">
+            <label>
+              Title
+              <input id="title" required>
+            </label>
+            <label>
+              Subject
+              <input id="subject" required>
+            </label>
+            <label>
+              Due date
+              <input id="due" type="date">
+            </label>
+            <label>
+              Priority
+              <select id="priority">
+                <option>
+                  Medium
+                </option>
+                <option>
+                  High
+                </option>
+                <option>
+                  Low
+                </option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea id="notes" rows="3">
+              </textarea>
+            </label>
+            <button id="save">
+              Add task
+            </button>
+            <button type="button" class="cancel" id="cancel" onclick="resetForm()" hidden>
+              Cancel edit
+            </button>
+          </form>
+        </div>
+      </section>
+      <section class="panel progress">
+        <h3>
+          Progress
+          <span id="pct">
+            0%
+          </span>
+        </h3>
+        <div class="bar">
+          <div id="fill">
+          </div>
+        </div>
+        <small id="summary">
+        </small>
+      </section>
+      <footer>
+        TaskNet · Python + SQLite
+      </footer>
+    </main>
+    <script src="/app.js">
+    </script>
+  </body>
+</html>
